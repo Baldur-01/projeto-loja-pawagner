@@ -1,0 +1,31 @@
+
+const bannerImage = document.getElementById("bannerImage");
+const images = ["img/destaque-home.png", "img/destaque-homepage-2.png"];
+let currentImageIndex = 0;
+let bannerInterval;
+
+
+function rotateBanner() {
+    currentImageIndex = (currentImageIndex + 1) % images.length;
+    bannerImage.src = images[currentImageIndex];
+}
+
+
+function startBannerRotation() {
+    bannerInterval = setInterval(rotateBanner, 4000);
+}
+
+
+function pauseBannerRotation() {
+    clearInterval(bannerInterval);
+}
+
+
+document.getElementById("pauseButton").addEventListener("click", pauseBannerRotation);
+document.getElementById("playButton").addEventListener("click", startBannerRotation);
+
+
+startBannerRotation();
+
+
+
